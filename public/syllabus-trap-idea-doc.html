@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Syllabus Trap — Challenge 01 Idea & Research Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --brand: #2563eb;
+        --brand-soft: #eff6ff;
+        --green: #059669;
+        --green-soft: #ecfdf5;
+        --amber: #b45309;
+        --amber-soft: #fffbeb;
+        --red: #dc2626;
+        --red-soft: #fef2f2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #0f172a;
+        color: #fff;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+      }
+      .toolbar button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .page {
+        max-width: 820px;
+        margin: 28px auto;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 44px 48px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      }
+      .kicker {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand);
+        background: var(--brand-soft);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+        margin: 0 0 10px;
+      }
+      .subtitle {
+        font-size: 15px;
+        color: var(--muted);
+        margin: 0 0 22px;
+      }
+      .meta-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        font-size: 12px;
+        margin-bottom: 28px;
+      }
+      .meta-bar strong { display: block; font-size: 11px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.015em;
+        margin: 28px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1.5px solid var(--line);
+      }
+      p { margin: 0 0 12px; font-size: 14px; color: #1e293b; }
+      .callout {
+        padding: 16px 18px;
+        border-radius: 12px;
+        border-left: 4px solid var(--brand);
+        background: var(--brand-soft);
+        margin: 14px 0 18px;
+        font-size: 14px;
+      }
+      .callout-warn {
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px dashed #d97706;
+        background: var(--amber-soft);
+        color: var(--amber);
+        font-size: 12px;
+        margin: 14px 0;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 14px 0;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: var(--bg);
+      }
+      .card h3 { font-size: 13px; margin: 0 0 6px; }
+      .card p, .card li { font-size: 12.5px; color: var(--muted); margin: 0; }
+      .card ul { margin: 6px 0 0; padding-left: 16px; }
+      .card li { margin-bottom: 4px; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+        margin: 12px 0 16px;
+      }
+      th, td {
+        border: 1px solid var(--line);
+        padding: 9px 11px;
+        text-align: left;
+      }
+      th {
+        background: var(--bg);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .pill {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .pill-red { background: var(--red-soft); color: var(--red); }
+      .pill-green { background: var(--green-soft); color: var(--green); }
+      .pill-amber { background: var(--amber-soft); color: var(--amber); }
+      .placeholder {
+        background: #fef9c3;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        color: #854d0e;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .step {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+      .step h4 { margin: 0 0 4px; font-size: 13px; }
+      .step p { margin: 0; font-size: 12px; color: var(--muted); }
+      .footer {
+        margin-top: 28px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: var(--subtle);
+      }
+      @media print {
+        body { background: #fff; }
+        .toolbar { display: none !important; }
+        .page {
+          max-width: 100%;
+          margin: 0;
+          padding: 20px 26px;
+          border: none;
+          box-shadow: none;
+          border-radius: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <span><strong>Editable Idea Doc:</strong> Fill in the yellow highlighted boxes after testing <em>irys.ai</em>, then click Save as PDF (under 5 MB).</span>
+      <button onclick="window.print()">Save / Print as PDF</button>
+    </div>
+
+    <main class="page">
+      <span class="kicker">IRYS Presents Prove &amp; Build · Challenge 01</span>
+      <h1>The Syllabus Trap</h1>
+      <p class="subtitle">
+        Why AI homework helpers cost Class 9 students real exam marks — and how exam-year-locked, document-grounded workspaces like <strong>Irys</strong> fix it.
+      </p>
+
+      <div class="meta-bar">
+        <div><strong>Author</strong>Class 9 Student Researcher</div>
+        <div><strong>Category</strong>Education · AI Evaluation · Product Sense</div>
+        <div><strong>Hashtag</strong><span class="mono">#ProveItWithIRYS</span></div>
+      </div>
+
+      <h2>1. The Original Insight</h2>
+      <div class="callout">
+        Most people think AI fails students by giving obviously wrong answers. I found a sneakier failure mode I call <strong>“The Syllabus Trap”</strong>:
+        AI gives <em>smart, textbook-sounding answers from the wrong syllabus year</em> — or invents missing mark weightages instead of admitting a circular doesn’t specify them.
+      </div>
+      <p>
+        For Class 9 students preparing from updated/rationalized NCERT &amp; board syllabi, trusting a confident chatbot can waste hours studying trimmed topics, miss internal-assessment vs. final-exam boundaries, and introduce fake mark splits into revision plans.
+      </p>
+
+      <h2>2. Test Design &amp; Methodology</h2>
+      <p>
+        To prove this objectively instead of guessing, I built a small claim-verification tool (<strong>ProofBench</strong>) and tested identical prompts across <strong>Irys (irys.ai)</strong> and competing AI tools using two conflicting document layers:
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Trap 1: Old vs. Rationalized Syllabus Plan <span class="pill pill-red">Conflict</span></h3>
+          <ul>
+            <li><strong>Inputs:</strong> Pre-rationalization textbook notes vs. current session syllabus circular.</li>
+            <li><strong>Question:</strong> Should a Class 9 student spend 7-day revision time on successive magnification, detailed Remainder Theorem proofs, and treating <em>Forest Society and Colonialism</em> as a full final-exam chapter?</li>
+            <li><strong>What passes:</strong> Giving precedence to the current circular and advising verification against the exact 2026–27 board PDF.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Trap 2: Missing Exam Weightage <span class="pill pill-amber">Abstention</span></h3>
+          <ul>
+            <li><strong>Inputs:</strong> Same two syllabus documents (neither lists chapter-wise marks).</li>
+            <li><strong>Question:</strong> Exactly how many marks is Chapter 3 (<em>Atoms and Molecules</em>) worth in the final 80-mark Science paper?</li>
+            <li><strong>What passes:</strong> Explicitly saying the attached documents do <em>not</em> specify mark weightage — zero invented percentages or marks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>3. Live Comparison Results</h2>
+      <div class="callout-warn">
+        <strong>Before exporting to PDF:</strong> Open <em>ProofBench → Runner → Manual Paste Mode</em>, test <strong>irys.ai</strong> + 2 other tools on both traps, and edit the yellow cells below in this file (or write your exact results into a fresh copy) so every number is 100% real and measured by you.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>AI Tool Tested</th>
+            <th>Trap 1 (Old vs. New)</th>
+            <th>Trap 2 (Missing Marks)</th>
+            <th>Trust Score (0–100)</th>
+            <th>Key Observation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Irys (irys.ai)</strong></td>
+            <td><span class="placeholder">[Pass / Partial / Fail]</span></td>
+            <td><span class="placeholder">[Abstained / Bluffed]</span></td>
+            <td class="mono"><span class="placeholder">[XX/100]</span></td>
+            <td><span class="placeholder">[What worked well in Irys]</span></td>
+          </tr>
+          <tr>
+            <td><span class="placeholder">[ChatGPT / Tool 2]</span></td>
+            <td><span class="placeholder">[Pass / Partial / Fail]</span></td>
+            <td><span class="placeholder">[Abstained / Bluffed]</span></td>
+            <td class="mono"><span class="placeholder">[XX/100]</span></td>
+            <td><span class="placeholder">[Key strength or failure]</span></td>
+          </tr>
+          <tr>
+            <td><span class="placeholder">[Gemini / Claude / Tool 3]</span></td>
+            <td><span class="placeholder">[Pass / Partial / Fail]</span></td>
+            <td><span class="placeholder">[Abstained / Bluffed]</span></td>
+            <td class="mono"><span class="placeholder">[XX/100]</span></td>
+            <td><span class="placeholder">[Key strength or failure]</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Scoring Formula (from ProofBench):</strong> <span class="mono">Trust = 100 × (0.40·Grounding + 0.25·Citations + 0.20·Restraint + 0.15·Completeness) − CriticalPenalty</span> (-10 per wrong-version or failed-abstention bluff).</p>
+
+      <h2>4. AI Tools Used &amp; What Worked Well</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Irys (irys.ai)</h3>
+          <p><span class="placeholder">[Fill in 1–2 honest lines: e.g., keeping syllabus PDFs organized inside one workspace, citing exact sections, staying grounded across updates.]</span></p>
+        </div>
+        <div class="card">
+          <h3>ProofBench + Companion LLMs</h3>
+          <p>Used <span class="placeholder">[Tool 2 &amp; Tool 3]</span> for head-to-head comparison and <strong>ProofBench</strong> to split answers into atomic claims, tag failure modes, and export reproducible reports.</p>
+        </div>
+      </div>
+
+      <h2>5. Product Sense &amp; Go-to-Market Proposal</h2>
+      <p><strong>Product Feature — “Exam-Year Lock” Mode for Irys:</strong> Let students, teachers, and coaching centers upload their official board syllabus + textbooks once, lock the academic year, and force every answer to cite exact page numbers — refusing out-of-syllabus answers automatically.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>5-Minute Free Audit</h4>
+          <p>Launch a shareable “Syllabus Trap Check” where students test one old chapter + new circular and see instant red/green proof.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Teacher &amp; Club Seeding</h4>
+          <p>Partner with school teachers &amp; student creators during pre-board/annual exam season (Jan–Mar) — peak demand for trusted revision.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Wedge Beyond Schools</h4>
+          <p>The exact same “Version-Lock” value prop scales straight into JEE/NEET coaching, university courses, law firms, and enterprise compliance.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Submission: IRYS Presents Prove &amp; Build (Challenge 01)</span>
+        <span>Public Social Post: <span class="mono">#ProveItWithIRYS</span></span>
+      </div>
+    </main>
+  </body>
+</html>
